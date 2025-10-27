@@ -162,11 +162,12 @@ if (! nv_function_exists('nv_block_news_owlcarousel_feature')) {
 		$list = $nv_Cache->db($db->sql(), '', $module);
 
 			if (! empty($list)) {
-				if (file_exists(NV_ROOTDIR . '/themes/' . $global_config['module_theme']  . '/modules/news/block_news_owlcarousel_feature.tpl')) {
-					$block_theme = $global_config['module_theme'] ;
+				if (file_exists(NV_ROOTDIR . '/themes/' . $global_config['module_theme'] . '/modules/news/block_news_owlcarousel_feature.tpl')) {
+					$block_theme = $global_config['module_theme'];
+				} else {
+					$block_theme = 'default';
 				}
-
-				$xtpl = new XTemplate('block_news_owlcarousel_feature.tpl', NV_ROOTDIR . '/themes/' . $block_theme . '/modules/news');
+				$xtpl = new XTemplate('block_news_owlcarousel_feature.tpl', NV_ROOTDIR . '/themes/' . $block_theme . '/modules/news');	
 				$xtpl->assign('NV_BASE_SITEURL', NV_BASE_SITEURL);
 				$xtpl->assign('TEMPLATE', $block_theme);		
 				$xtpl->assign('ANIMATEIN', $block_config['animatein']);			
